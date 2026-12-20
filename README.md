@@ -1,44 +1,20 @@
-# ⚡ QuickJPG - Fast Image Viewer & Rapid Renamer
+<img src="portfolio-cover.svg" width="100%" alt="QuickJPG · image preview and the F2 rename shortcut">
 
-A lightweight, high-performance Windows desktop application designed specifically for ultra-fast viewing and batch renaming of JPG/image files.
+# QuickJPG · Keyboard-first image viewer and renamer for Windows
 
----
+Inspect a photo, give it a useful filename and move straight to the next one. QuickJPG is a C# desktop utility built with Windows Presentation Foundation (WPF).
 
-## ✨ Features
+**[Download QuickJPG.exe](https://github.com/imranxwe2/QuickJPG-Image-Viewer-Keyboard-First-JPG-Renamer/releases/download/releases/QuickJPG.exe)** · [Release notes](https://github.com/imranxwe2/QuickJPG-Image-Viewer-Keyboard-First-JPG-Renamer/releases/latest) · [Keyboard shortcuts](#keyboard-shortcuts)
 
-- **🚀 Rapid Arrow Key Navigation**:
-  - `Left Arrow` / `A` / `PageUp`: Previous image.
-  - `Right Arrow` / `D` / `Space` / `PageDown`: Next image.
-  - Instant zero-lock image loader (files are never held open by Windows locks, allowing immediate renaming and deletion).
+## Rename your first folder
 
-- **⚡ Rapid Renaming Workflow**:
-  - **Quick Focus**: Press `F2` or `R` anytime to jump straight into the rename box.
-  - **Custom Prefix**: Prepend custom text (e.g. `raw_`, `batch1_`).
-  - **Custom Suffix**: Append custom text (e.g. `_suffix`, `_labeled`).
-  - **Quick Suffix Preset Buttons**: One-click tags (`_suffix`, `_front`, `_back`, `_side`, `_valid`, `_crop`, `_raw`).
-  - **📋 Clipboard Renaming**: Press `Ctrl+V`, `Alt+V`, or click **Paste Clip** to rename instantly to whatever text is currently in your clipboard.
-  - **Auto-Sanitize**: Invalid Windows filename characters (`\ / : * ? " < > |`) are automatically sanitized.
+1. Launch QuickJPG and press **Ctrl + O** to open a folder. You can also drag a file or folder into the window.
+2. Press **F2**, type a name and press **Enter**. QuickJPG renames the file and advances to the next image.
+3. Use a prefix or a suffix such as `_front` or `_back` for recurring labels. If `hand_front.jpg` already exists, the next matching name becomes `hand_front_1.jpg`.
 
-- **🔄 Silent Auto-Increment on Duplicate (No Confirm Popups!)**:
-  - If you enter `hand_suffix.jpg` and `hand_suffix.jpg` already exists in the folder, it is automatically named `hand_suffix_1.jpg`.
-  - If `hand_suffix_1.jpg` also exists, it becomes `hand_suffix_2.jpg`, `hand_suffix_3.jpg`, etc.
-  - **Zero popup interruptions** — a smooth green status toast confirms the rename in the corner.
+**Clipboard shortcuts rename immediately.** Check the clipboard first. Invalid filename characters are sanitized. The sidebar lets you search and see which files you have renamed.
 
-- **⏩ Auto-Advance**:
-  - Renaming an image with `Enter` automatically advances to the next image immediately, making large batch renaming effortless.
-
-- **🖼️ Viewer Controls**:
-  - Smooth Pan & Drag with Left Mouse Button.
-  - Zoom with Mouse Wheel or `+` / `-`.
-  - Fit to Window (`0` or `W`) and 100% actual size (`1`).
-  - 90° Rotation (`↷ Rotate` button).
-  - Fullscreen mode (`F11` or `F`).
-  - Collapsible Sidebar (`Tab`) with search filter and green checkmarks for renamed files.
-  - Move to Recycle Bin (`Delete` key).
-
----
-
-## ⌨️ Keyboard Shortcuts Reference
+## Keyboard shortcuts
 
 | Shortcut | Action |
 | :--- | :--- |
@@ -60,24 +36,12 @@ A lightweight, high-performance Windows desktop application designed specificall
 | **`Esc`** | Unfocus input / Exit Fullscreen / Close Help |
 | **`?` or `F1`** | Open Keyboard Shortcuts Cheat Sheet |
 
----
+Use the Rotate button for a quarter turn. If the layout looks clipped on first launch, resize the window once.
 
-## 🚀 How to Run
+## Running from a terminal
 
-1. **Launch Directly**:
-   Double-click `Run.bat` or `QuickJPG.exe` in this folder:
-   ```
-   C:\Users\ADMIN\.gemini\antigravity\scratch\QuickJPG\QuickJPG.exe
-   ```
+```powershell
+.\QuickJPG.exe "$HOME\Pictures"
+```
 
-2. **Open with a specific folder or image**:
-   ```powershell
-   .\QuickJPG.exe "C:\Users\ADMIN\.gemini\antigravity\scratch\QuickJPG\sample_images"
-   ```
-   Or drag-and-drop any image file or folder directly into the window.
-
-3. **Rebuild from Source**:
-   Run the included build script:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\Build.ps1
-   ```
+The [WPF source](QuickJPG.cs) and [PowerShell build script](Build.ps1) are included. The script uses the .NET Framework compiler and machine-specific source and output paths. Update those paths for your checkout before building.
